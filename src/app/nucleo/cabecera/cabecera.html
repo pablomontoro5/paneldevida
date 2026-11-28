@@ -7,6 +7,13 @@
         <button class="boton-tema" type="button" (click)="cambiarTema()">
             {{ textoBoton() }}
         </button>
+        @if (!sesion.cargando()) {
+            @if (sesion.usuario()) {
+                <a class="boton-tema boton-cuenta" routerLink="/acceso" [attr.title]="sesion.correo()">👤 Mi cuenta</a>
+            } @else {
+                <a class="boton-tema boton-cuenta" routerLink="/acceso">👤 Entrar</a>
+            }
+        }
         <!-- En el móvil, «Tus datos» no cabe en la barra inferior y se abre desde aquí -->
         <a class="boton-tema boton-datos" routerLink="/datos" aria-label="Tus datos">⚙️</a>
     </div>

@@ -41,3 +41,8 @@
 @media (max-width: 767px) {
   .boton-datos { display: inline-flex; }
 }
+.boton-cuenta {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}

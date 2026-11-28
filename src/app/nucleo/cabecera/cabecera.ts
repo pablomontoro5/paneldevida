@@ -1,6 +1,7 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Almacen } from '../almacen';
+import { Sesion } from '../sesion';
 import { TituloPanel } from '../titulo';
 
 type Tema = 'claro' | 'oscuro';
@@ -15,6 +16,7 @@ type Tema = 'claro' | 'oscuro';
 export class Cabecera {
   private readonly almacen = inject(Almacen);
   protected readonly seccion = inject(TituloPanel).seccion;
+  protected readonly sesion = inject(Sesion);
 
   private readonly sistemaOscuro = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
   protected readonly elegido = signal(this.almacen.leer<Tema | null>('tema', null));
