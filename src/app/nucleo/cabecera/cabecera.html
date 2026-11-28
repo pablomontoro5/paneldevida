@@ -4,6 +4,9 @@
         <h1 class="titulo">{{ titulo }}</h1>
     }
     <div class="acciones">
+        @if (sesion.usuario() && textoSync(); as texto) {
+            <span class="estado-sync" role="status">{{ texto }}</span>
+        }
         <button class="boton-tema" type="button" (click)="cambiarTema()">
             {{ textoBoton() }}
         </button>
