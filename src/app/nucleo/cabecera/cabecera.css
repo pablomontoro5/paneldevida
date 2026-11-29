@@ -41,3 +41,18 @@
 @media (max-width: 767px) {
   .boton-datos { display: inline-flex; }
 }
+.boton-cuenta {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.estado-sync {
+  align-self: center;
+  font-size: 0.85rem;
+  color: var(--texto-suave, var(--texto));
+}
+
+@media (max-width: 767px) {
+  .estado-sync { display: none; } /* en el móvil no cabe junto a los botones */
+}

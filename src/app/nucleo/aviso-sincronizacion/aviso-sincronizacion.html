@@ -1,0 +1,14 @@
+@if (sync.oferta(); as claves) {
+  <div class="aviso" role="status">
+    <span>
+      Has entrado en tu cuenta. En este navegador hay datos de la Demo
+      ({{ claves }} {{ claves === 1 ? 'apartado' : 'apartados' }}). ¿Los subes a tu cuenta?
+    </span>
+    <div class="acciones">
+      <button class="boton boton-principal" type="button" (click)="sync.responderOferta(true)">
+        Subir mis datos
+      </button>
+      <button class="boton" type="button" (click)="sync.responderOferta(false)">Empezar de cero</button>
+    </div>
+  </div>
+}

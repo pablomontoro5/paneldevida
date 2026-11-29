@@ -1,0 +1,56 @@
+@if (sesion.cargando()) {
+  <p class="vacio">Comprobando la sesión…</p>
+} @else if (sesion.usuario()) {
+  <h2>Sesión iniciada</h2>
+  <p>Has entrado como <strong>{{ sesion.correo() }}</strong>.</p>
+  <button type="button" class="boton" (click)="salir()">Cerrar sesión</button>
+} @else {
+  <h2>{{ modo() === 'entrar' ? 'Entrar' : 'Crear cuenta' }}</h2>
+  <p class="texto-acceso">
+    Sin cuenta, el panel funciona en modo Demo y todo se queda en este navegador.
+  </p>
+
+  <form class="formulario" novalidate (submit)="enviar($event)">
+    <label class="campo">
+      <span class="campo-etiqueta">Correo</span>
+      <input type="email" autocomplete="email" [value]="correo()"
+             (input)="correo.set($any($event.target).value)"
+             [attr.aria-invalid]="enviado() && errorCorreo() ? 'true' : null">
+      @if (enviado() && errorCorreo(); as e) {
+        <span class="campo-error">{{ e }}</span>
+      }
+    </label>
+
+    <label class="campo">
+      <span class="campo-etiqueta">Contraseña</span>
+      <input type="password" [value]="contrasena()"
+             [attr.autocomplete]="modo() === 'entrar' ? 'current-password' : 'new-password'"
+             (input)="contrasena.set($any($event.target).value)"
+             [attr.aria-invalid]="enviado() && errorContrasena() ? 'true' : null">
+      @if (enviado() && errorContrasena(); as e) {
+        <span class="campo-error">{{ e }}</span>
+      }
+    </label>
+
+    @if (errorServidor(); as e) {
+      <p class="campo-error" role="alert">{{ e }}</p>
+    }
+    @if (aviso(); as a) {
+      <p role="status">{{ a }}</p>
+    }
+
+    <div class="formulario-acciones">
+      <button type="submit" class="boton boton-principal" [disabled]="ocupado()">
+        {{ modo() === 'entrar' ? 'Entrar' : 'Crear cuenta' }}
+      </button>
+    </div>
+  </form>
+
+  @if (modo() === 'entrar') {
+    <p>¿No tienes cuenta?
+      <button type="button" class="enlace" (click)="cambiarModo('crear')">Crea una</button></p>
+  } @else {
+    <p>¿Ya tienes cuenta?
+      <button type="button" class="enlace" (click)="cambiarModo('entrar')">Entra</button></p>
+  }
+}

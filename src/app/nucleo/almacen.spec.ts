@@ -84,4 +84,66 @@ describe('Almacen', () => {
     almacen.importar(copiaAux);
     expect(almacen.leer('ultimaCopia', null)).toBe('2026-11-01T10:00:00.000Z');
   });
+
+  describe('con una cuenta', () => {
+    const id = '11111111-2222-3333-4444-555555555555';
+
+    it('guarda con el prefijo del usuario y deja la Demo aparte', () => {
+      almacen.guardar('tema', 'claro');
+      almacen.activarUsuario(id);
+      almacen.guardar('tema', 'oscuro');
+
+      expect(localStorage.getItem(`panelDeVida:${id}:tema`)).toBe('"oscuro"');
+      expect(almacen.leer('tema', null)).toBe('oscuro');
+      expect(almacen.filasDemo()['tema'].valor).toBe('claro');
+    });
+
+    it('recuerda el usuario activo entre recargas', () => {
+      almacen.activarUsuario(id);
+      expect(new Almacen().usuarioActivo).toBe(id);
+      almacen.activarUsuario(null);
+      expect(new Almacen().usuarioActivo).toBeNull();
+    });
+
+    it('la copia de la Demo no incluye los datos de los usuarios', () => {
+      almacen.guardar('tema', 'claro');
+      almacen.activarUsuario(id);
+      almacen.guardar('viajes', []);
+      almacen.activarUsuario(null);
+
+      expect(Object.keys(almacen.exportar().datos)).toEqual(['tema']);
+    });
+
+    it('apunta la fecha de cada cambio y avisa a los oyentes', () => {
+      const avisos: string[] = [];
+      almacen.alGuardar((clave) => avisos.push(clave));
+      almacen.guardar('viajes', [1]);
+
+      expect(avisos).toEqual(['viajes']);
+      expect(Date.parse(almacen.filas()['viajes'].actualizado)).not.toBeNaN();
+    });
+
+    it('lo que viene de fuera conserva su fecha y no avisa', () => {
+      const avisos: string[] = [];
+      almacen.alGuardar((clave) => avisos.push(clave));
+      almacen.aplicar('viajes', [2], '2026-11-01T10:00:00.000Z');
+
+      expect(avisos).toEqual([]);
+      expect(almacen.filas()['viajes']).toEqual({ valor: [2], actualizado: '2026-11-01T10:00:00.000Z' });
+    });
+
+    it('lo guardado sin fecha cuenta como lo más antiguo y ultimaCopia no se sincroniza', () => {
+      localStorage.setItem('panelDeVida:viajes', '[]');
+      almacen.guardar('ultimaCopia', 'x');
+
+      expect(almacen.filas()).toEqual({ viajes: { valor: [], actualizado: '1970-01-01T00:00:00.000Z' } });
+    });
+
+    it('sabe si un usuario ya tiene datos en este navegador', () => {
+      expect(almacen.tieneDatos(id)).toBe(false);
+      almacen.activarUsuario(id);
+      almacen.guardar('viajes', []);
+      expect(almacen.tieneDatos(id)).toBe(true);
+    });
+  });
 });

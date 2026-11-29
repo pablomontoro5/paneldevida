@@ -1,0 +1,13 @@
+.texto-acceso { color: var(--texto-suave); }
+
+form { max-width: 420px; }
+
+.enlace {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--acento);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

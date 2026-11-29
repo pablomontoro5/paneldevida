@@ -13,6 +13,7 @@ import { Habitos } from './secciones/habitos/habitos';
 import { Objetivos } from './secciones/objetivos/objetivos';
 import { Viajes } from './secciones/viajes/viajes';
 import { TusDatos } from './secciones/tus-datos/tus-datos';
+import { Acceso } from './secciones/acceso/acceso';
 
 describe('Rutas del panel', () => {
   let harness: RouterTestingHarness;
@@ -36,6 +37,7 @@ describe('Rutas del panel', () => {
     ['/objetivos', Objetivos],
     ['/viajes', Viajes],
     ['/datos', TusDatos],
+    ['/acceso', Acceso],
   ];
 
   for (const [url, componente] of secciones) {
